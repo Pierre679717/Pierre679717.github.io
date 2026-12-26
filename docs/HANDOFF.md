@@ -2,15 +2,18 @@
 
 ## Où j'en suis
 
-- Nouvelle version de la page écrite et testée en local (ordinateur et mobile).
-- Dépôt prévu : `Pierre679717.github.io`, publié avec GitHub Pages.
+- Site en ligne depuis le 25/12/2026 : https://pierre679717.github.io/
+- CV en ligne : `assets/cv-pierre-manouan.pdf`.
+- Affichage corrigé sur téléphone, tablette et fenêtre peu haute.
+- Dépôt : `Pierre679717.github.io`, clone local : `~/portfolio`.
+- GitHub Pages publie la branche `main` à chaque push.
 
 ## Prochaine étape
 
-1. Relire tous les textes et corriger ce qui ne me ressemble pas.
-2. Créer le dépôt, pousser, activer GitHub Pages.
-3. Vérifier la carte de partage avec LinkedIn Post Inspector.
-4. Ajouter le CV : `assets/cv-pierre-manouan.pdf`, puis activer le bouton dans `index.html`.
+1. Vérifier la carte de partage avec LinkedIn Post Inspector.
+2. Publier la correction du test à date fixe de Vite & Gourmand.
+3. Ajouter le lien du site sur GitHub (About) et sur LinkedIn.
+4. Publier le post LinkedIn début janvier.
 
 ## Décisions prises
 
@@ -18,7 +21,7 @@
 - Les polices sont hébergées avec le site : aucun appel à Google Fonts.
 - Pas de framework : une seule page, trois fichiers, tout est explicable à l'oral.
 - Style de magazine inspiré de microsoft.ai : papier, aquarelles, police à empattements. Le thème terminal est abandonné.
-- La page va du Pont-Neuf de Toulouse au pont Adolphe à Luxembourg.
+- La page s'ouvre et se termine sur l'aquarelle d'un pont.
 - La démo du prix suit les règles de `backend/utils/prix.js` de Vite & Gourmand. Si elles changent, changer les deux.
 
 ## À mettre à jour quand ça change
