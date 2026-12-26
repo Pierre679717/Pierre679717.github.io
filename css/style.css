@@ -49,7 +49,7 @@ main>.wrap{padding-top:clamp(6rem,11vw,10rem)}
 .nav-name{font:500 1.3rem var(--serif);letter-spacing:-.015em;margin-right:auto}
 
 /* ---------- 4. Accueil : le texte sur le papier, l'aquarelle en dessous ---------- */
-.hero{position:relative;min-height:max(100svh,620px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero{--h:min(82%,62vw);position:relative;min-height:max(100svh,620px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .hero-text{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:end;padding:0 clamp(1.25rem,4vw,3.5rem);transition:opacity 1s}
 .hero .hero-text{align-items:start;padding-top:6.5rem;margin-bottom:auto}
 .hero-text div p{font-size:1.18rem;line-height:1.5;max-width:27em}
@@ -58,7 +58,9 @@ main>.wrap{padding-top:clamp(6rem,11vw,10rem)}
 .painting{width:100%;min-height:360px;object-fit:cover;object-position:50% 100%;
   -webkit-mask-image:linear-gradient(97deg,#000 calc(var(--paint)*135% - 35%),#0000 calc(var(--paint)*135%));
   mask-image:linear-gradient(97deg,#000 calc(var(--paint)*135% - 35%),#0000 calc(var(--paint)*135%))}
-.hero .painting{position:absolute;left:0;bottom:0;height:min(82%,62vw)}
+.hero .painting{position:absolute;left:0;bottom:0;height:var(--h)}
+/* Fond le haut de l'aquarelle dans le papier quand l'image est coupée */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--h) - 6rem);height:calc(6rem + 2px);background:linear-gradient(var(--paper),transparent);pointer-events:none}
 .intro{display:none}
 .intro-on{overflow:hidden}
 .intro-on .nav,.intro-on .hero .hero-text{opacity:0}
@@ -129,8 +131,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 /* Accueil des tablettes et des téléphones : le texte au-dessus, l'aquarelle en dessous */
 @media (max-width:1100px){
   .hero .hero-text{grid-template-columns:minmax(0,1fr)}
-  .hero .painting{height:46%;min-height:0}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:calc(46% - 5rem);height:calc(5rem + 2px);background:linear-gradient(var(--paper),transparent);pointer-events:none}
+  .hero{--h:46%}
+  .hero .painting{min-height:0}
+}
+/* Ordinateur avec une fenêtre peu haute */
+@media (min-width:1101px) and (max-height:800px){
+  .hero{--h:58%}
+  .hero .painting{min-height:0;object-position:50% 65%}
 }
 @media (max-width:820px){
   .nav{gap:0 .8rem}
